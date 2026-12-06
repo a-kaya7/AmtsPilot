@@ -1,0 +1,212 @@
+2026-12-03 12:43:57,724 INFO o.s.b.StartupInfoLogger [restartedMain] Starting AmtsPilotApplication using Java 21.0.5 with PID 3384 (C:\workspace\AmtsPilot\target\classes started by ahmet in C:\workspace\AmtsPilot)
+2026-12-03 12:43:57,728 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2026-12-03 12:43:57,799 INFO o.s.b.l.LogLevel [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03 12:43:57,800 INFO o.s.b.l.LogLevel [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03 12:43:58,082 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 9.1.6.Final
+2026-12-03 12:43:59,020 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 12:43:59,117 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 77 ms. Found 1 JPA repository interface.
+2026-12-03 12:44:00,097 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat initialized with port 8080 (http)
+2026-12-03 12:44:00,116 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:44:00,119 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2026-12-03 12:44:00,119 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 12:44:00,197 INFO o.s.b.w.c.s.WebApplicationContextInitializer [restartedMain] Root WebApplicationContext: initialization completed in 2395 ms
+2026-12-03 12:44:00,504 INFO o.h.j.i.u.LogHelper [restartedMain] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03 12:44:00,597 INFO o.h.Version [restartedMain] HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03 12:44:01,402 INFO o.s.o.j.p.SpringPersistenceUnitInfo [restartedMain] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 12:44:01,461 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2026-12-03 12:44:01,781 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7bfc1496
+2026-12-03 12:44:01,784 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2026-12-03 12:44:01,838 WARN o.h.e.j.d.i.DialectFactoryImpl [restartedMain] HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 12:44:01,894 INFO o.h.e.j.e.i.JdbcEnvironmentInitiator [restartedMain] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/AmtsPilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: AmtsPilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03 12:44:03,548 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [restartedMain] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 12:44:04,057 INFO o.s.o.j.AbstractEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 12:44:04,257 INFO o.s.d.j.r.q.QueryEnhancerFactories [restartedMain] Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03 12:44:04,666 WARN o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [restartedMain] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 12:44:05,352 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:44:05,384 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat started on port 8080 (http) with context path '/'
+2026-12-03 12:44:05,391 INFO o.s.b.StartupInfoLogger [restartedMain] Started AmtsPilotApplication in 8.724 seconds (process running for 11.122)
+2026-12-03 12:49:00,244 INFO o.s.b.a.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(7)-127.0.0.1] Application shutdown requested.
+2026-12-03 12:49:00,287 INFO o.s.b.t.GracefulShutdown [RMI TCP Connection(7)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-03 12:49:00,294 INFO o.a.j.l.DirectJDKLog [tomcat-shutdown] Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:49:00,304 INFO o.s.b.t.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+2026-12-03 12:49:00,305 INFO o.a.j.l.DirectJDKLog [RMI TCP Connection(7)-127.0.0.1] Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:49:00,323 INFO o.s.o.j.AbstractEntityManagerFactoryBean [RMI TCP Connection(7)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 12:49:00,362 INFO c.z.h.HikariDataSource [RMI TCP Connection(7)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+2026-12-03 12:49:00,371 INFO c.z.h.HikariDataSource [RMI TCP Connection(7)-127.0.0.1] HikariPool-1 - Shutdown completed.
+2026-12-03 12:49:28,370 INFO o.s.b.StartupInfoLogger [restartedMain] Starting AmtsPilotApplication using Java 21.0.5 with PID 11200 (C:\workspace\AmtsPilot\target\classes started by ahmet in C:\workspace\AmtsPilot)
+2026-12-03 12:49:28,376 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2026-12-03 12:49:28,479 INFO o.s.b.l.LogLevel [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03 12:49:28,479 INFO o.s.b.l.LogLevel [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03 12:49:28,731 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 9.1.6.Final
+2026-12-03 12:49:29,752 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 12:49:29,873 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 99 ms. Found 1 JPA repository interface.
+2026-12-03 12:49:31,027 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat initialized with port 8080 (http)
+2026-12-03 12:49:31,059 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:49:31,067 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2026-12-03 12:49:31,068 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 12:49:31,171 INFO o.s.b.w.c.s.WebApplicationContextInitializer [restartedMain] Root WebApplicationContext: initialization completed in 2691 ms
+2026-12-03 12:49:31,523 INFO o.h.j.i.u.LogHelper [restartedMain] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03 12:49:31,689 INFO o.h.Version [restartedMain] HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03 12:49:32,863 INFO o.s.o.j.p.SpringPersistenceUnitInfo [restartedMain] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 12:49:32,966 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2026-12-03 12:49:33,275 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@b2d395c
+2026-12-03 12:49:33,279 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2026-12-03 12:49:33,338 WARN o.h.e.j.d.i.DialectFactoryImpl [restartedMain] HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 12:49:33,387 INFO o.h.e.j.e.i.JdbcEnvironmentInitiator [restartedMain] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/AmtsPilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: AmtsPilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03 12:49:35,502 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [restartedMain] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 12:49:35,659 INFO o.s.o.j.AbstractEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 12:49:35,888 INFO o.s.d.j.r.q.QueryEnhancerFactories [restartedMain] Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03 12:49:36,360 WARN o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [restartedMain] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 12:49:37,129 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:49:37,175 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat started on port 8080 (http) with context path '/'
+2026-12-03 12:49:37,186 INFO o.s.b.StartupInfoLogger [restartedMain] Started AmtsPilotApplication in 11.073 seconds (process running for 16.127)
+2026-12-03 12:50:29,312 INFO o.a.j.l.DirectJDKLog [http-nio-8080-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03 12:50:29,316 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-1] Initializing Servlet 'dispatcherServlet'
+2026-12-03 12:50:29,337 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-1] Completed initialization in 19 ms
+2026-12-03 12:53:44,948 INFO o.s.b.StartupInfoLogger [restartedMain] Starting AmtsPilotApplication using Java 21.0.5 with PID 8260 (C:\workspace\AmtsPilot\target\classes started by ahmet in C:\workspace\AmtsPilot)
+2026-12-03 12:53:44,960 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2026-12-03 12:53:45,102 INFO o.s.b.l.LogLevel [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03 12:53:45,103 INFO o.s.b.l.LogLevel [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03 12:53:45,607 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 9.1.6.Final
+2026-12-03 12:53:47,192 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 12:53:47,370 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 147 ms. Found 1 JPA repository interface.
+2026-12-03 12:53:49,334 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat initialized with port 8080 (http)
+2026-12-03 12:53:49,383 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:53:49,388 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2026-12-03 12:53:49,389 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 12:53:49,551 INFO o.s.b.w.c.s.WebApplicationContextInitializer [restartedMain] Root WebApplicationContext: initialization completed in 4446 ms
+2026-12-03 12:53:50,101 INFO o.h.j.i.u.LogHelper [restartedMain] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03 12:53:50,335 INFO o.h.Version [restartedMain] HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03 12:53:51,859 INFO o.s.o.j.p.SpringPersistenceUnitInfo [restartedMain] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 12:53:51,957 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2026-12-03 12:53:52,502 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@796552e0
+2026-12-03 12:53:52,506 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2026-12-03 12:53:52,629 WARN o.h.e.j.d.i.DialectFactoryImpl [restartedMain] HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 12:53:52,730 INFO o.h.e.j.e.i.JdbcEnvironmentInitiator [restartedMain] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/AmtsPilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: AmtsPilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03 12:53:55,475 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [restartedMain] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 12:53:55,652 INFO o.s.o.j.AbstractEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 12:53:55,902 INFO o.s.d.j.r.q.QueryEnhancerFactories [restartedMain] Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03 12:53:56,517 WARN o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [restartedMain] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 12:53:57,549 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-03 12:53:57,625 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat started on port 8080 (http) with context path '/'
+2026-12-03 12:53:57,641 INFO o.s.b.StartupInfoLogger [restartedMain] Started AmtsPilotApplication in 14.602 seconds (process running for 18.783)
+2026-12-03 12:56:05,517 INFO o.a.j.l.DirectJDKLog [http-nio-8080-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03 12:56:05,521 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-1] Initializing Servlet 'dispatcherServlet'
+2026-12-03 12:56:05,543 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-1] Completed initialization in 21 ms
+2026-12-03 13:53:02,885 INFO o.s.b.StartupInfoLogger [restartedMain] Starting AmtsPilotApplication using Java 21.0.5 with PID 16416 (C:\workspace\AmtsPilot\target\classes started by ahmet in C:\workspace\AmtsPilot)
+2026-12-03 13:53:02,891 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2026-12-03 13:53:02,982 INFO o.s.b.l.LogLevel [restartedMain] Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03 13:53:02,982 INFO o.s.b.l.LogLevel [restartedMain] For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03 13:53:03,348 INFO o.h.v.i.u.Version [background-preinit] HV000001: Hibernate Validator 9.1.6.Final
+2026-12-03 13:53:04,261 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 13:53:04,354 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 72 ms. Found 1 JPA repository interface.
+2026-12-03 13:53:05,511 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat initialized with port 8080 (http)
+2026-12-03 13:53:05,550 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-03 13:53:05,555 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2026-12-03 13:53:05,556 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 13:53:05,673 INFO o.s.b.w.c.s.WebApplicationContextInitializer [restartedMain] Root WebApplicationContext: initialization completed in 2689 ms
+2026-12-03 13:53:06,031 INFO o.h.j.i.u.LogHelper [restartedMain] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03 13:53:06,223 INFO o.h.Version [restartedMain] HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-03 13:53:08,040 INFO o.s.o.j.p.SpringPersistenceUnitInfo [restartedMain] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 13:53:08,178 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Starting...
+2026-12-03 13:53:08,986 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3f062f45
+2026-12-03 13:53:08,991 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-1 - Start completed.
+2026-12-03 13:53:09,170 WARN o.h.e.j.d.i.DialectFactoryImpl [restartedMain] HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 13:53:09,288 INFO o.h.e.j.e.i.JdbcEnvironmentInitiator [restartedMain] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/AmtsPilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: AmtsPilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03 13:53:13,319 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [restartedMain] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 13:53:13,657 INFO o.s.o.j.AbstractEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 13:53:13,963 INFO o.s.d.j.r.q.QueryEnhancerFactories [restartedMain] Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03 13:53:14,729 WARN o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [restartedMain] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 13:53:15,934 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-03 13:53:15,997 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat started on port 8080 (http) with context path '/'
+2026-12-03 13:53:16,009 INFO o.s.b.StartupInfoLogger [restartedMain] Started AmtsPilotApplication in 14.386 seconds (process running for 16.595)
+2026-12-03 13:53:21,759 INFO o.a.j.l.DirectJDKLog [http-nio-8080-exec-6] Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03 13:53:21,760 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-6] Initializing Servlet 'dispatcherServlet'
+2026-12-03 13:53:21,763 INFO o.s.w.s.FrameworkServlet [http-nio-8080-exec-6] Completed initialization in 3 ms
+2026-12-03 14:16:02,402 INFO o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener [File Watcher] Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-03 14:16:02,424 INFO o.s.b.t.GracefulShutdown [Thread-1] Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-03 14:16:02,431 INFO o.a.j.l.DirectJDKLog [tomcat-shutdown] Pausing ProtocolHandler ["http-nio-8080"]
+2026-12-03 14:16:02,447 INFO o.s.b.t.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+2026-12-03 14:16:02,448 INFO o.a.j.l.DirectJDKLog [Thread-1] Stopping ProtocolHandler ["http-nio-8080"]
+2026-12-03 14:16:02,466 INFO o.s.o.j.AbstractEntityManagerFactoryBean [Thread-1] Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 14:16:02,488 INFO c.z.h.HikariDataSource [Thread-1] HikariPool-1 - Shutdown initiated...
+2026-12-03 14:16:02,562 INFO c.z.h.HikariDataSource [Thread-1] HikariPool-1 - Shutdown completed.
+2026-12-03 14:16:02,887 INFO o.s.b.StartupInfoLogger [restartedMain] Starting AmtsPilotApplication using Java 21.0.5 with PID 16416 (C:\workspace\AmtsPilot\target\classes started by ahmet in C:\workspace\AmtsPilot)
+2026-12-03 14:16:02,888 INFO o.s.b.SpringApplication [restartedMain] No active profile set, falling back to 1 default profile: "default"
+2026-12-03 14:16:03,489 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 14:16:03,518 INFO o.s.d.r.c.RepositoryConfigurationDelegate [restartedMain] Finished Spring Data repository scanning in 27 ms. Found 1 JPA repository interface.
+2026-12-03 14:16:03,859 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat initialized with port 8080 (http)
+2026-12-03 14:16:03,864 INFO o.a.j.l.DirectJDKLog [restartedMain] Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-03 14:16:03,865 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting service [Tomcat]
+2026-12-03 14:16:03,866 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 14:16:03,980 INFO o.s.b.w.c.s.WebApplicationContextInitializer [restartedMain] Root WebApplicationContext: initialization completed in 1083 ms
+2026-12-03 14:16:04,158 INFO o.h.j.i.u.LogHelper [restartedMain] HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03 14:16:04,412 INFO o.s.o.j.p.SpringPersistenceUnitInfo [restartedMain] No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 14:16:04,426 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-2 - Starting...
+2026-12-03 14:16:04,594 INFO c.z.h.p.HikariPool [restartedMain] HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@2d7671f3
+2026-12-03 14:16:04,595 INFO c.z.h.HikariDataSource [restartedMain] HikariPool-2 - Start completed.
+2026-12-03 14:16:04,617 WARN o.h.e.j.d.i.DialectFactoryImpl [restartedMain] HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 14:16:04,636 INFO o.h.e.j.e.i.JdbcEnvironmentInitiator [restartedMain] HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/AmtsPilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: AmtsPilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03 14:16:04,913 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [restartedMain] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 14:16:05,000 INFO o.s.o.j.AbstractEntityManagerFactoryBean [restartedMain] Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 14:16:05,374 WARN o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [restartedMain] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 14:16:05,856 INFO o.a.j.l.DirectJDKLog [restartedMain] Starting ProtocolHandler ["http-nio-8080"]
+2026-12-03 14:16:05,886 INFO o.s.b.t.TomcatWebServer [restartedMain] Tomcat started on port 8080 (http) with context path '/'
+2026-12-03 14:16:05,899 INFO o.s.b.StartupInfoLogger [restartedMain] Started AmtsPilotApplication in 3.139 seconds (process running for 1386.486)
+2026-12-03 14:16:05,905 INFO o.s.b.d.a.ConditionEvaluationDeltaLoggingListener [restartedMain] Condition evaluation unchanged
+2026-12-03 15:22:19,601 WARN c.z.h.p.HikariPool$HouseKeeper [HikariPool-2:housekeeper] HikariPool-2 - Thread starvation or clock leap detected (housekeeper delta=36m14s424ms639µs800ns).

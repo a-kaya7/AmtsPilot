@@ -1,0 +1,108 @@
+package com.amtspilot.service;
+
+import java.security.GeneralSecurityException;
+
+import java.security.SecureRandom;
+
+import java.util.Base64;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.amtspilot.config.PasswordEncoder;
+import com.amtspilot.exception.UserEmailAlreadyUsedException;
+import com.amtspilot.exception.UserNameAlreadyUsedException;
+import com.amtspilot.model.User;
+import com.amtspilot.repository.UserRepository;
+import com.amtspilot.service.dto.UserDTO;
+
+@Service
+@Transactional
+public class UserService {
+
+	// für LOG
+	private static final Logger LOG = LoggerFactory.getLogger(UserService.class);
+
+	// für aktivitätsKey
+	private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+
+	// Dependency Injektion
+
+	private final UserRepository userRepository;
+
+	public UserService(UserRepository userRepository) {
+		this.userRepository = userRepository;
+
+	}
+
+	/**
+	 * die Methode registriert die Nutzer.
+	 * 
+	 * @param userDTO
+	 * @return
+	 * @throws GeneralSecurityException
+	 */
+	public User registrieren(UserDTO userDTO) throws GeneralSecurityException {
+
+		userRepository.findByLogin(userDTO.login().toLowerCase()).ifPresent(vorhandenerUser -> {
+
+			boolean loeschen = loeschenNichtAktivUser(vorhandenerUser);
+
+			if (loeschen == false) {
+				throw new UserNameAlreadyUsedException();
+			}
+		});
+
+		userRepository.findByEmailIgnoreCase(userDTO.email().toLowerCase()).ifPresent(vorhandenerUser -> {
+
+			boolean loeschen = loeschenNichtAktivUser(vorhandenerUser);
+
+			if (loeschen == false) {
+				throw new UserEmailAlreadyUsedException();
+			}
+		});
+
+		User newUser = new User();
+
+		String hashedPasswort = PasswordEncoder.encode(userDTO.passwort());
+
+		newUser.setLogin(userDTO.login().toLowerCase());
+		newUser.setPasswort(hashedPasswort);
+		newUser.setVorname(userDTO.vorname());
+		newUser.setNachname(userDTO.nachname());
+		newUser.setEmail(userDTO.email().toLowerCase());
+		newUser.setAktiv(false);
+		newUser.setAktivitätsKey(generateActivationKey());
+		userRepository.save(newUser);
+		LOG.debug("Registriert:  Information für User: {}", newUser);
+		return newUser;
+
+	}
+
+	/**
+	 * 
+	 * @return random code für Aktivität
+	 */
+	public String generateActivationKey() {
+		byte[] bytes = new byte[10];
+		SECURE_RANDOM.nextBytes(bytes);
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+	}
+
+	/**
+	 * 
+	 * @param vorhandenerUser
+	 * @return
+	 */
+	public boolean loeschenNichtAktivUser(User vorhandenerUser) {
+
+		if (vorhandenerUser.isAktiv()) {
+			return false;
+		}
+		userRepository.delete(vorhandenerUser);
+		return true;
+	}
+
+}
