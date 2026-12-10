@@ -2,6 +2,7 @@ package com.amtspilot.service;
 
 import java.security.GeneralSecurityException;
 
+
 import java.security.SecureRandom;
 
 import java.util.Base64;
@@ -65,8 +66,11 @@ public class UserService {
 		});
 
 		User newUser = new User();
-
+		
+		long start = System.nanoTime();
 		String hashedPasswort = PasswordEncoder.encode(userDTO.passwort());
+		long end = System.nanoTime();
+		LOG.info("Hashing dauerte: {} ms",(end - start) / 1_000_000);
 
 		newUser.setLogin(userDTO.login().toLowerCase());
 		newUser.setPasswort(hashedPasswort);
@@ -103,6 +107,15 @@ public class UserService {
 		}
 		userRepository.delete(vorhandenerUser);
 		return true;
+	}
+
+	public boolean aktitätRegistieren(String key) {
+
+		return userRepository.findByAktivitätsKey(key).map(user -> {
+			user.setAktiv(true);
+			user.setAktivitätsKey(null);
+			return true;
+		}).orElse(false);
 	}
 
 }
