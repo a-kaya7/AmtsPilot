@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.amtspilot.exception.UserEmailAlreadyUsedException;
 import com.amtspilot.exception.UserNameAlreadyUsedException;
+import com.amtspilot.model.User;
 import com.amtspilot.repository.UserRepository;
+import com.amtspilot.service.MailService;
 import com.amtspilot.service.UserService;
 import com.amtspilot.service.dto.UserDTO;
 
@@ -33,12 +35,16 @@ public class UserController {
 	
 	private final UserRepository userRepository;
 	
+	private final MailService mailService;
+	
 	public UserController(
 			UserService userService,
-			UserRepository userRepository
+			UserRepository userRepository,
+			MailService mailService
 			) {
 		    this.userService = userService;
 		    this.userRepository = userRepository;
+		    this.mailService = mailService;
 	}
 	
 	@PostMapping("/registrieren")
@@ -54,7 +60,8 @@ public class UserController {
 		else if(userRepository.findByEmailIgnoreCase(userDTO.email()).isPresent()) {
 			throw new UserEmailAlreadyUsedException();
 		}
-		userService.registrieren(userDTO);
+		User newUser = userService.registrieren(userDTO);
+		mailService.sendeAktitätsMail(newUser);
 		return new ResponseEntity<>("Benutzer wurde registriert.", HttpStatus.CREATED);
 	}
 
