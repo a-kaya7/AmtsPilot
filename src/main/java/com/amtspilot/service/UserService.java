@@ -2,19 +2,18 @@ package com.amtspilot.service;
 
 import java.security.GeneralSecurityException;
 
-
 import java.security.SecureRandom;
 
 import java.util.Base64;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.amtspilot.config.PasswordEncoder;
 import com.amtspilot.exception.UserEmailAlreadyUsedException;
-import com.amtspilot.exception.UserNameAlreadyUsedException;
 import com.amtspilot.model.User;
 import com.amtspilot.repository.UserRepository;
 import com.amtspilot.service.dto.UserDTO;
@@ -33,8 +32,11 @@ public class UserService {
 
 	private final UserRepository userRepository;
 
-	public UserService(UserRepository userRepository) {
+	private final PasswordEncoder passwordEncoder;
+
+	public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
 		this.userRepository = userRepository;
+		this.passwordEncoder = passwordEncoder;
 
 	}
 
@@ -45,16 +47,7 @@ public class UserService {
 	 * @return
 	 * @throws GeneralSecurityException
 	 */
-	public User registrieren(UserDTO userDTO) throws GeneralSecurityException {
-
-		userRepository.findByLogin(userDTO.login().toLowerCase()).ifPresent(vorhandenerUser -> {
-
-			boolean loeschen = loeschenNichtAktivUser(vorhandenerUser);
-
-			if (loeschen == false) {
-				throw new UserNameAlreadyUsedException();
-			}
-		});
+	public User registrieren(UserDTO userDTO) {
 
 		userRepository.findByEmailIgnoreCase(userDTO.email().toLowerCase()).ifPresent(vorhandenerUser -> {
 
@@ -66,22 +59,33 @@ public class UserService {
 		});
 
 		User newUser = new User();
-		
-		long start = System.nanoTime();
-		String hashedPasswort = PasswordEncoder.encode(userDTO.passwort());
-		long end = System.nanoTime();
-		LOG.info("Hashing dauerte: {} ms",(end - start) / 1_000_000);
 
-		newUser.setLogin(userDTO.login().toLowerCase());
-		newUser.setPasswort(hashedPasswort);
+		String hashedPasswort = passwordEncoder.encode(userDTO.passwort());
+
 		newUser.setVorname(userDTO.vorname());
 		newUser.setNachname(userDTO.nachname());
+		newUser.setPasswort(hashedPasswort);
 		newUser.setEmail(userDTO.email().toLowerCase());
 		newUser.setAktiv(false);
 		newUser.setAktivitätsKey(generateActivationKey());
 		userRepository.save(newUser);
 		LOG.debug("Registriert:  Information für User: {}", newUser);
 		return newUser;
+
+	}
+
+	public User loginUser(String email, String passwort) {
+		Optional<User> user = userRepository.findByEmailIgnoreCase(email);
+
+		if (user.isPresent()) {
+			if (user.get().isAktiv() == true &&
+				user.get().getEmail().equals(email) &&
+				passwordEncoder.matches(passwort, user.get().getPasswort())) {
+				return user.get();
+			}
+		}
+
+		return null;
 
 	}
 

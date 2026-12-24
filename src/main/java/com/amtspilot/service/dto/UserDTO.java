@@ -4,10 +4,9 @@ import java.time.Instant;
 
 public record UserDTO(
 		Long id,
-		String login,
-		String passwort,
 		String vorname,
 		String nachname,
+		String passwort,
 		String email,
 		boolean aktiv,
 		String aktvitätsKey,
