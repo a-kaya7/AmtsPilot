@@ -26,12 +26,6 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@NotBlank
-	@Pattern(regexp = Constants.LOGIN_REGEX)
-	@Size(min = 1, max = 50)
-	@Column(length = 50, unique = true, nullable = false)
-	private String login;
-	
 	@JsonIgnore
 	@NotBlank
 	@Size(max = 255)
@@ -49,6 +43,7 @@ public class User {
 	private String nachname;
 	
 	@NotBlank
+	@Pattern(regexp = Constants.LOGIN_REGEX)
 	@Size(min = 5, max = 50)
 	@Column(name = "email", length = 50, unique = true)
 	private String email;
@@ -78,14 +73,6 @@ public class User {
 
 	public void setId(Long id) {
 		this.id = id;
-	}
-
-	public String getLogin() {
-		return login;
-	}
-
-	public void setLogin(String login) {
-		this.login = login;
 	}
 
 	public String getPasswort() {
