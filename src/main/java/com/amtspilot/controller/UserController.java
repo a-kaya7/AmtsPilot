@@ -1,5 +1,7 @@
 package com.amtspilot.controller;
 
+import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -15,6 +17,8 @@ import com.amtspilot.repository.UserRepository;
 import com.amtspilot.service.MailService;
 import com.amtspilot.service.UserService;
 import com.amtspilot.service.dto.LoginDTO;
+import com.amtspilot.service.dto.PasswordResetDTO;
+import com.amtspilot.service.dto.PasswordResetRequestDTO;
 import com.amtspilot.service.dto.UserDTO;
 
 import jakarta.validation.Valid;
@@ -65,6 +69,31 @@ public class UserController {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Login-Name oder Passwort ist falsch!");
 		}
 		return ResponseEntity.ok("Login erfolgreich!");
+	}
+	
+	@PostMapping("/requestpasswortreset")
+	public ResponseEntity<String> passwortReset(@RequestBody PasswordResetRequestDTO resetDTO){
+		if(resetDTO.email() == null && resetDTO.email().isBlank()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Email darf nicht leer sein!");
+		}
+		
+		userService.passwortResetRequest(resetDTO.email().toLowerCase());
+		Optional<User> user = userRepository.findByEmailIgnoreCase(resetDTO.email());
+		mailService.sendePasswortResetMail(user.get().getResetKey());
+		
+		return ResponseEntity.ok("Passwort-Änderung wurde angefragt!");
+		
+	}
+	
+	@PostMapping("/passwortreset")
+	public ResponseEntity<String> passwortReset(@RequestBody PasswordResetDTO passwortDTO){
+		
+		if(passwortDTO.newPasswort() == null && passwortDTO.newPasswort().isBlank()) {
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Passwort darf nicht leer sein!");
+		}
+		userService.passwortReset(passwortDTO);
+		return ResponseEntity.ok("Passwort wurde erfolgreich geändert.");
+		
 	}
 
 }

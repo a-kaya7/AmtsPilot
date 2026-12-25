@@ -1,9 +1,8 @@
 package com.amtspilot.service;
 
-import java.security.GeneralSecurityException;
+
 
 import java.security.SecureRandom;
-
 import java.util.Base64;
 import java.util.Optional;
 
@@ -16,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.amtspilot.exception.UserEmailAlreadyUsedException;
 import com.amtspilot.model.User;
 import com.amtspilot.repository.UserRepository;
+import com.amtspilot.service.dto.PasswordResetDTO;
 import com.amtspilot.service.dto.UserDTO;
 
 @Service
@@ -45,7 +45,7 @@ public class UserService {
 	 * 
 	 * @param userDTO
 	 * @return
-	 * @throws GeneralSecurityException
+	 * @throws
 	 */
 	public User registrieren(UserDTO userDTO) {
 
@@ -88,12 +88,50 @@ public class UserService {
 		return null;
 
 	}
+	
+	public User passwortResetRequest(String email) {
+
+		Optional<User> user = userRepository.findByEmailIgnoreCase(email);
+		if (user.isPresent()) {
+			if (user.get().isAktiv() == true) {
+				user.get().setResetKey(generateResetKey());
+				return user.get();
+			}
+
+		}
+
+		return null;
+
+	}
+	
+	public User passwortReset(PasswordResetDTO resetDTO) {
+		
+		Optional<User> user = userRepository.findByEmailIgnoreCase(resetDTO.email());
+		if(user.isPresent()) {
+			if(user.get().isAktiv() ==  true) {
+				String newPasswort = passwordEncoder.encode(resetDTO.newPasswort());
+				user.get().setPasswort(newPasswort);
+				return user.get();
+			}
+		}
+		return null;
+	}
 
 	/**
 	 * 
 	 * @return random code für Aktivität
 	 */
 	public String generateActivationKey() {
+		byte[] bytes = new byte[10];
+		SECURE_RANDOM.nextBytes(bytes);
+		return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+	}
+	
+	/**
+	 * 
+	 * @return random code für resetKey
+	 */
+	public String generateResetKey() {
 		byte[] bytes = new byte[10];
 		SECURE_RANDOM.nextBytes(bytes);
 		return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);

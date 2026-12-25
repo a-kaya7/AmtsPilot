@@ -2,11 +2,11 @@ package com.amtspilot.model;
 
 
 import jakarta.validation.constraints.NotBlank;
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-import java.time.Instant;
 
 import com.amtspilot.config.Constants;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -62,8 +62,6 @@ public class User {
 	@Column(name = "reset_key", length = 20)
 	private String resetKey;
 	
-	@Column(name = "reset_Date")
-	private Instant resetDate = null;
 	
 	
 
@@ -129,14 +127,6 @@ public class User {
 
 	public void setResetKey(String resetKey) {
 		this.resetKey = resetKey;
-	}
-
-	public Instant getResetDate() {
-		return resetDate;
-	}
-
-	public void setResetDate(Instant resetDate) {
-		this.resetDate = resetDate;
 	}
 
 	@Override
