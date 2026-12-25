@@ -2,6 +2,7 @@ package com.amtspilot.service;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 
@@ -17,6 +18,7 @@ import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 
 import com.amtspilot.model.User;
+import com.amtspilot.repository.UserRepository;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -35,10 +37,14 @@ public class MailService {
 	private final JavaMailSender javaMailSender;
 
 	private final SpringTemplateEngine templateEngine;
+	
+	private final UserRepository userRepository;
 
-	public MailService(JavaMailSender javaMailSender, SpringTemplateEngine templateEngine) {
+	public MailService(JavaMailSender javaMailSender, SpringTemplateEngine templateEngine,
+			UserRepository userRepository) {
 		this.javaMailSender = javaMailSender;
 		this.templateEngine = templateEngine;
+		this.userRepository = userRepository;
 	}
 
 	private void sendeEmailSync(String to, String subject, String content) {
@@ -53,18 +59,18 @@ public class MailService {
 			message.setSubject(subject);
 			message.setText(content, true);
 			javaMailSender.send(mimeMessage);
-			LOG.warn("Aktivierungs-E-Mail wurde an den Server übergeben");
+			LOG.warn("E-Mail wurde an den Server übergeben");
 
 		} catch (MessagingException | MailException e) {
-			LOG.warn("Aktivitäts-E-Mail konnte nicht gesendet werden", e);
+			LOG.warn("E-Mail konnte nicht gesendet werden", e);
 		}
 
 	}
 
 	@Async
 	public void sendeAktitätsMail(User user) {
-		if (user.getAktivitätsKey() == null && user.getAktivitätsKey().isBlank()) {
-			LOG.warn("");
+		if (user.getAktivitätsKey() == null || user.getAktivitätsKey().isBlank()) {
+			LOG.warn("Aktivierungsschlüssel fehlt");
 			return;
 		}
 
@@ -83,6 +89,29 @@ public class MailService {
 		String content = templateEngine.process("mail/activationEmail", context);
 		sendeEmailSync(user.getEmail(), "Konto Aktivieren", content);
 
+	}
+	@Async
+	public void sendePasswortResetMail(String resetKey) {
+	
+		if(resetKey == null || resetKey.isBlank()) {
+			LOG.warn("Reset-Schlüssel fehlt");
+			return;
+		}
+		String resetKeyUrl = UriComponentsBuilder
+				.fromUriString(mailBaseUrl)
+				.path("/api/user/passwortreset")
+				.queryParam("key", resetKey)
+				.build()
+				.encode()
+				.toString();
+		
+		Context context = new Context(Locale.GERMAN);
+		context.setVariable("passwortresetUrl", resetKeyUrl);
+		
+		String content = templateEngine.process("mail/passwortResetEmail", context);
+		Optional<User> user = userRepository.findByResetKey(resetKey);
+		sendeEmailSync(user.get().getEmail(), "Passwort zurückstellen", content);
+		
 	}
 
 }
