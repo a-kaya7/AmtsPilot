@@ -3,6 +3,7 @@ package com.amtspilot.model;
 
 import jakarta.validation.constraints.NotBlank;
 
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -24,7 +25,8 @@ public class User {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
+	@Column(name = "user_id")
+	private Long userId;
 	
 	@JsonIgnore
 	@NotBlank
@@ -62,15 +64,13 @@ public class User {
 	@Column(name = "reset_key", length = 20)
 	private String resetKey;
 	
-	
-	
 
-	public Long getId() {
-		return id;
+	public Long getUserId() {
+		return userId;
 	}
 
-	public void setId(Long id) {
-		this.id = id;
+	public void setUserId(Long userId) {
+		this.userId = userId;
 	}
 
 	public String getPasswort() {
@@ -128,20 +128,20 @@ public class User {
 	public void setResetKey(String resetKey) {
 		this.resetKey = resetKey;
 	}
-
+	
 	@Override
 	public boolean equals(Object o) {
 		
 		if(this == o) {
 			return true;
 		}
-		if(!(o instanceof User)) {
+		if(!(o instanceof User other)) {
 			return false;
 		}
-		return id != null && id.equals(((User)o).id);
+		return userId != null && userId.equals(other.userId);
 	}
 	
 	public int hashCode() {
-		return getClass().hashCode();
+		return User.class.hashCode();
 	}
 }

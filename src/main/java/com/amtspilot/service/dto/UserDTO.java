@@ -3,7 +3,7 @@ package com.amtspilot.service.dto;
 import java.time.Instant;
 
 public record UserDTO(
-		Long id,
+		Long userId,
 		String vorname,
 		String nachname,
 		String passwort,
