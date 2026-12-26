@@ -10,6 +10,7 @@ public record UserDTO(
 		String email,
 		boolean aktiv,
 		String aktvitätsKey,
+		Instant aktivitätsKeyAt,
 		String resetKey,
 		Instant resetDate
 		) {
