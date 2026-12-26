@@ -6,9 +6,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.amtspilot.exception.UserEmailAlreadyUsedException;
@@ -45,7 +47,7 @@ public class UserController {
 	public ResponseEntity<String> registrieren(@Valid @RequestBody UserDTO userDTO) {
 		LOG.debug("User registrieren! ", userDTO);
 
-		if (userDTO.id() != null) {
+		if (userDTO.userId() != null) {
 			throw new IllegalArgumentException("User ist vorhanden");
 		}
 
@@ -60,21 +62,22 @@ public class UserController {
 	@PostMapping("/login")
 	public ResponseEntity<String> login(@RequestBody LoginDTO loginDTO) {
 
-		if (loginDTO.email() == null || loginDTO.passwort() == null) {
-			return ResponseEntity.badRequest().body("Login-Name oder Passwort darf nicht leer sein!");
+		if (loginDTO.email() == null || loginDTO.passwort() == null
+				|| loginDTO.email().isBlank() || loginDTO.passwort().isBlank()) {
+			return ResponseEntity.badRequest().body("E-Mail oder Passwort darf nicht leer sein!");
 		}
 		User loginUser = userService.loginUser(loginDTO.email().toLowerCase(), loginDTO.passwort());
 
 		if (loginUser == null) {
-			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Login-Name oder Passwort ist falsch!");
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("E-Mail oder Passwort ist falsch!");
 		}
 		return ResponseEntity.ok("Login erfolgreich!");
 	}
 	
 	@PostMapping("/requestpasswortreset")
 	public ResponseEntity<String> passwortReset(@RequestBody PasswordResetRequestDTO resetDTO){
-		if(resetDTO.email() == null && resetDTO.email().isBlank()) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Email darf nicht leer sein!");
+		if(resetDTO.email() == null || resetDTO.email().isBlank()) {
+			return ResponseEntity.badRequest().body("E-Mail darf nicht leer sein!");
 		}
 		
 		userService.passwortResetRequest(resetDTO.email().toLowerCase());
@@ -88,12 +91,20 @@ public class UserController {
 	@PostMapping("/passwortreset")
 	public ResponseEntity<String> passwortReset(@RequestBody PasswordResetDTO passwortDTO){
 		
-		if(passwortDTO.newPasswort() == null && passwortDTO.newPasswort().isBlank()) {
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Passwort darf nicht leer sein!");
+		if(passwortDTO.newPasswort() == null || passwortDTO.newPasswort().isBlank()) {
+			return ResponseEntity.badRequest().body("Passwort darf nicht leer sein!");
 		}
 		userService.passwortReset(passwortDTO);
 		return ResponseEntity.ok("Passwort wurde erfolgreich geändert.");
 		
+	}
+	
+	@GetMapping("/aktivieren")
+	public ResponseEntity<String> aktivieren(@RequestParam("key") String key){
+		if(!userService.aktitätRegistieren(key)) {
+			return ResponseEntity.badRequest().body("Der Aktivierungslink ist ungültig oder wurde bereits verwendet");
+		}
+		return ResponseEntity.ok("Ihr Konto wurde aktiviert.");
 	}
 
 }
