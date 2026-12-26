@@ -3,6 +3,7 @@ package com.amtspilot.service;
 
 
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.Optional;
 
@@ -68,6 +69,7 @@ public class UserService {
 		newUser.setEmail(userDTO.email().toLowerCase());
 		newUser.setAktiv(false);
 		newUser.setAktivitätsKey(generateActivationKey());
+		newUser.setAktivitätsKeyAt(Instant.now());
 		userRepository.save(newUser);
 		LOG.debug("Registriert:  Information für User: {}", newUser);
 		return newUser;
@@ -95,6 +97,7 @@ public class UserService {
 		if (user.isPresent()) {
 			if (user.get().isAktiv() == true) {
 				user.get().setResetKey(generateResetKey());
+				user.get().setResetKeyAt(Instant.now());
 				return user.get();
 			}
 
@@ -105,13 +108,26 @@ public class UserService {
 	}
 	
 	public User passwortReset(PasswordResetDTO resetDTO) {
-		
+
 		Optional<User> user = userRepository.findByEmailIgnoreCase(resetDTO.email());
-		if(user.isPresent()) {
-			if(user.get().isAktiv() ==  true) {
-				String newPasswort = passwordEncoder.encode(resetDTO.newPasswort());
-				user.get().setPasswort(newPasswort);
-				return user.get();
+
+		if (user.isPresent()) {
+
+			if (user.get().getResetKey() != null && 
+					user.get().getResetKey().equals(resetDTO.resetKey()) && 
+					user.get().getResetKeyAt() != null) {
+				Instant resetKeyTime = user.get().getResetKeyAt().plusSeconds(900);
+				if (!Instant.now().isBefore(resetKeyTime)) {
+					throw new IllegalArgumentException("Reset-Key ist abgelaufen.");
+				}
+				if (user.get().isAktiv() == true) {
+					String newPasswort = passwordEncoder.encode(resetDTO.newPasswort());
+					user.get().setPasswort(newPasswort);
+					user.get().setResetKey(null);
+					return user.get();
+
+				}
+
 			}
 		}
 		return null;
@@ -153,11 +169,23 @@ public class UserService {
 
 	public boolean aktitätRegistieren(String key) {
 
-		return userRepository.findByAktivitätsKey(key).map(user -> {
-			user.setAktiv(true);
-			user.setAktivitätsKey(null);
-			return true;
-		}).orElse(false);
+		Optional<User> user = userRepository.findByAktivitätsKey(key);
+
+		if (user.isPresent()) {
+
+			if (user.get().getAktivitätsKey() != null && user.get().getAktivitätsKey().equals(key)
+					&& user.get().getAktivitätsKeyAt() != null) {
+				Instant aktivitätsKeyTime = user.get().getAktivitätsKeyAt().plusSeconds(900);
+				if (!Instant.now().isBefore(aktivitätsKeyTime)) {
+					throw new IllegalArgumentException("Aktivitätskey ist abgelaufen.");
+				}
+				user.get().setAktiv(true);
+				user.get().setAktivitätsKey(null);
+				return true;
+			}
+
+		}
+		return false;
 	}
 
 }

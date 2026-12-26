@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+import java.time.Instant;
 
 import com.amtspilot.config.Constants;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -60,9 +61,17 @@ public class User {
 	private String aktivitätsKey;
 	
 	@JsonIgnore
+	@Column(name = "aktivitäts_key_at")
+	public Instant aktivitätsKeyAt;
+	
+	@JsonIgnore
 	@Size(max = 20)
 	@Column(name = "reset_key", length = 20)
 	private String resetKey;
+	
+	@JsonIgnore
+	@Column(name = "reset_key_at")
+	public Instant resetKeyAt;
 	
 
 	public Long getUserId() {
@@ -121,6 +130,14 @@ public class User {
 		this.aktivitätsKey = aktivitätsKey;
 	}
 
+	public Instant getAktivitätsKeyAt() {
+		return aktivitätsKeyAt;
+	}
+
+	public void setAktivitätsKeyAt(Instant aktivitätsKeyAt) {
+		this.aktivitätsKeyAt = aktivitätsKeyAt;
+	}
+
 	public String getResetKey() {
 		return resetKey;
 	}
@@ -129,6 +146,15 @@ public class User {
 		this.resetKey = resetKey;
 	}
 	
+	
+	public Instant getResetKeyAt() {
+		return resetKeyAt;
+	}
+
+	public void setResetKeyAt(Instant resetKeyAt) {
+		this.resetKeyAt = resetKeyAt;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		

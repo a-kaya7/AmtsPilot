@@ -94,7 +94,13 @@ public class UserController {
 		if(passwortDTO.newPasswort() == null || passwortDTO.newPasswort().isBlank()) {
 			return ResponseEntity.badRequest().body("Passwort darf nicht leer sein!");
 		}
-		userService.passwortReset(passwortDTO);
+		if(passwortDTO.resetKey() == null || passwortDTO.resetKey().isBlank()) {
+			return ResponseEntity.badRequest().body("Reset-Key ist ungültig.");
+		}
+		User updatedUser = userService.passwortReset(passwortDTO);
+		if(updatedUser == null) {
+			return ResponseEntity.badRequest().body("Passwort konnte nicht zurückgesetzt werden.");
+		}
 		return ResponseEntity.ok("Passwort wurde erfolgreich geändert.");
 		
 	}
